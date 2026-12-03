@@ -5,6 +5,1464 @@
 <change_log title="nginx">
 
 
+<changes ver="1.31.10" date="2026-11-23">
+
+<change type="security">
+<para lang="ru">
+при использовании директивы ssl_early_data клиент мог вызвать
+чрезмерное потребление ресурсов процессора (CVE-2026-132779).
+</para>
+<para lang="en">
+when using the "ssl_early_data" directive a client might cause
+excessive CPU usage (CVE-2026-132779).
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+nginx мог нагружать процессор,
+если использовались SSL-соединения с бэкендами.
+</para>
+<para lang="en">
+nginx might hog CPU
+if SSL connections to backends were used.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.9" date="2026-11-18">
+
+<change type="security">
+<para lang="ru">
+при совместном использовании директив try_files и alias
+в некоторых конфигурациях
+могло произойти переполнение буфера в рабочем процессе
+(CVE-2026-125283).<br/>
+Спасибо Marc Luchian и Liviu-Alexandru Bud.
+</para>
+<para lang="en">
+a buffer overflow might occur in a worker process
+when using the "try_files" and "alias" directives
+in certain configurations
+(CVE-2026-125283).<br/>
+Thanks to Marc Luchian and Liviu-Alexandru Bud.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+переполнение окна управления потоком в HTTP/2
+могло позволить атакующему вызвать segmentation fault
+в рабочем процессе, а также потенциально могло иметь
+другие последствия
+(CVE-2026-123007).<br/>
+Спасибо Xint.io.
+</para>
+<para lang="en">
+a flow control window overflow in HTTP/2
+might allow an attacker to cause a segmentation fault
+in a worker process, or might have potential other impact
+(CVE-2026-123007).<br/>
+Thanks to Xint.io.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/2
+в рабочем процессе могло произойти обращение к ранее освобождённой памяти,
+если не хватало worker_connections
+(CVE-2026-123633).<br/>
+Спасибо Albert из Vexera AI.
+</para>
+<para lang="en">
+use-after-free might occur in a worker process
+when using HTTP/2
+if worker_connections were not enough
+(CVE-2026-123633).<br/>
+Thanks to Albert of Vexera AI.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/3
+в рабочем процессе могло произойти обращение к ранее освобождённой памяти,
+если не хватало worker_connections
+(CVE-2026-121810).<br/>
+Спасибо Xint.io.
+</para>
+<para lang="en">
+use-after-free might occur in a worker process
+when using HTTP/3
+if worker_connections were not enough
+(CVE-2026-121810).<br/>
+Thanks to Xint.io.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании директивы resolver
+могло произойти обращение к ранее освобождённой памяти,
+если одно и то же имя одновременно резолвилось в подзапросах,
+что позволяло атакующему,
+имеющему возможность инициировать преобразование имён в адреса,
+вызвать segmentation fault в рабочем процессе,
+а также потенциально могло иметь другие последствия
+(CVE-2026-123634).<br/>
+Спасибо Xint.io.
+</para>
+<para lang="en">
+use-after-free condition might occur
+if the "resolver" directive was used
+and the same name was simultaneously resolved in subrequests,
+allowing an attacker who is able to trigger name resolution
+to cause segmentation fault in a worker process,
+or might have potential other impact
+(CVE-2026-123634).<br/>
+Thanks to Xint.io.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+в почтовом прокси-сервере
+в рабочем процессе могло произойти обращение к ранее освобождённой памяти
+(CVE-2026-113425).<br/>
+Спасибо Xint.io и Максиму Дунину.
+</para>
+<para lang="en">
+use-after-free might occur in a worker process
+in the mail proxy server
+(CVE-2026-113425).<br/>
+Thanks to Xint.io and Maxim Dounin.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+в модуле stream атакующий,
+имеющий возможность завершить SSL handshake синхронно,
+мог добиться того, что клиентские SSL-сертификаты проверялись
+с использованием настроек сервера по умолчанию,
+а не виртуального сервера, выбранного с помощью SNI
+(CVE-2026-120967).<br/>
+Спасибо CERT.PL.
+</para>
+<para lang="en">
+in the stream module, an attacker
+who is able to complete the SSL handshake synchronously
+might cause client SSL certificates to be verified
+using the configuration of the default server
+rather than the virtual server selected by SNI
+(CVE-2026-120967).<br/>
+Thanks to CERT.PL.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании PROXY protocol версии 2
+с динамической загрузкой SSL-сертификатов
+в рабочем процессе мог произойти segmentation fault
+(CVE-2026-120993).<br/>
+Спасибо ruokeqx.
+</para>
+<para lang="en">
+a segmentation fault might occur in a worker process
+when using PROXY protocol version 2
+with dynamic SSL certificate loading
+(CVE-2026-120993).<br/>
+Thanks to ruokeqx.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+модуль ngx_stream_ssl_preread_module мог интерпретировать
+некорректные сообщения ClientHello иначе, чем другие реализации TLS,
+что могло приводить к обходу ограничений безопасности
+(CVE-2026-123640).<br/>
+Спасибо Vivek Parikh из BreachX Zero Day Labs.
+</para>
+<para lang="en">
+the ngx_stream_ssl_preread_module might interpret
+malformed ClientHello messages differently than other TLS implementations,
+which might result in bypassing security restrictions
+(CVE-2026-123640).<br/>
+Thanks to Vivek Parikh of BreachX Zero Day Labs.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+рабочие процессы могли зациклиться
+при чтении тела запроса по SSL
+(CVE-2026-118899).<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+worker processes might get caught in an endless loop
+while reading the request body over SSL
+(CVE-2026-118899).<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь строки заголовков без двоеточия отклоняются.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+now header lines without a colon are rejected.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь запрос отклоняется,
+если chunked-тело запроса содержит слишком много служебных данных.<br/>
+Спасибо jskoetsier.
+</para>
+<para lang="en">
+now a request is rejected
+if the chunked request body contains too much framing overhead.<br/>
+Thanks to jskoetsier.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в рабочем процессе могло произойти переполнение буфера
+при использовании базы данных GeoIP в формате MMDB,
+содержащей некорректные координаты.<br/>
+Спасибо Y.Horie.
+</para>
+<para lang="en">
+a buffer overflow might occur in a worker process
+when using a GeoIP database in the MMDB format
+containing invalid coordinates.<br/>
+Thanks to Y.Horie.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+запрос мог зависнуть,
+если он проксировался во время отбрасывания тела запроса.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+a request might hang
+if it was proxied while the request body was being discarded.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при использовании HTTP/3 некоторые значения
+статической таблицы QPACK декодировались некорректно.<br/>
+Спасибо Nexory.
+</para>
+<para lang="en">
+some values of the QPACK static table
+were decoded incorrectly when using HTTP/3.<br/>
+Thanks to Nexory.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при использовании HTTP/2 трейлеры ответа
+могли задерживать отправку данных
+потоков с более высоким приоритетом.
+</para>
+<para lang="en">
+when using HTTP/2, response trailers
+might delay data
+of higher priority streams.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+переменные $cookie_... и модуль ngx_http_userid_module
+некорректно обрабатывали строку заголовка "Cookie",
+если в ней была cookie без имени.
+</para>
+<para lang="en">
+the $cookie_... variables and the ngx_http_userid_module
+handled the "Cookie" request header line incorrectly
+if it contained a cookie without a name.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+некэшируемые переменные в директиве index
+могли вычисляться некорректно.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+non-cacheable variables in the "index" directive
+might be evaluated incorrectly.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при использовании директивы ssl_ocsp_cache
+OCSP-ответы для клиентских сертификатов
+с нестандартными серийными номерами могли кэшироваться некорректно.<br/>
+Спасибо Gyejin Lee из QED Audit.
+</para>
+<para lang="en">
+OCSP responses for client certificates with uncommon serial numbers
+might be cached incorrectly when using the "ssl_ocsp_cache" directive.<br/>
+Thanks to Gyejin Lee of QED Audit.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+control API не отвечал на запросы
+со слишком длинной строкой запроса.<br/>
+Спасибо Daewoo Choi.
+</para>
+<para lang="en">
+the control API did not respond to requests
+with a too long request line.<br/>
+Thanks to Daewoo Choi.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.8" date="2026-10-21">
+
+<change>
+<para lang="ru">
+Изменение во внутреннем API:
+теперь парсер JSON сообщает о строках с escape-последовательностями
+отдельными событиями,
+а функция ngx_json_unescape_string() декодирует строку в отдельный буфер.
+</para>
+<para lang="en">
+Change in internal API:
+now the JSON parser reports strings with escape sequences
+as separate events,
+and the ngx_json_unescape_string() function decodes a string
+into a separate buffer.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь путь, указанный в директиве working_directory, определяется
+относительно префикса, а не относительно текущего каталога.
+</para>
+<para lang="en">
+now the path specified in the "working_directory" directive is relative
+to nginx prefix directory, but not to the current directory.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+на старте или во время переконфигурации рабочие процессы завершались,
+если в директиве working_directory был указан некорректный каталог.
+</para>
+<para lang="en">
+worker processes exited on start or during reconfiguration
+if an invalid directory was specified in the "working_directory" directive.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при использовании HTTP/3 на платформах со строгим выравниванием
+рабочие процессы могли завершаться аварийно по сигналу SIGBUS.<br/>
+Спасибо Daewoo Choi.
+</para>
+<para lang="en">
+worker processes might be terminated abnormally on a SIGBUS signal
+when using HTTP/3 on platforms with strict alignment requirements.<br/>
+Thanks to Daewoo Choi.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при использовании kernel TLS с OpenSSL 3.2.0 и более новыми версиями
+при закрытии SSL-соединений в логах могли появляться сообщения
+"recv() failed (5: Input/output error)".
+</para>
+<para lang="en">
+"recv() failed (5: Input/output error)" alerts might appear in logs
+when closing SSL connections
+if kernel TLS was used with OpenSSL 3.2.0 or newer.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+nginx не собирался на Solaris,
+если использовался параметр --with-control-api.
+</para>
+<para lang="en">
+nginx could not be built on Solaris
+if the --with-control-api option was used.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.7" date="2026-10-14">
+
+<change type="security">
+<para lang="ru">
+при использовании директивы alias
+могло произойти переполнение буфера в рабочем процессе,
+если URI запроса был изменён директивой rewrite
+и затем отображался в путь к файлу
+(CVE-2026-15176).
+</para>
+<para lang="en">
+a buffer overflow might occur in a worker process
+when using the "alias" directive
+if the request URI was changed by the "rewrite" directive
+and was then mapped to a file path
+(CVE-2026-15176).
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при вычислении строковых выражений с переменными
+могло произойти переполнение буфера в рабочем процессе,
+что затрагивало определение корневого каталога документов
+и логгирование запросов в модулях http и stream
+(CVE-2026-93479).<br/>
+Спасибо Matt Suiche из Tolmo Inc.
+</para>
+<para lang="en">
+a buffer overflow might occur in a worker process
+while evaluating string expressions with variables,
+which affected the document root calculation
+and request logging in the http and stream modules
+(CVE-2026-93479).<br/>
+Thanks to Matt Suiche of Tolmo Inc.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/3 часть неизвестного фрейма
+могла быть обработана как тело запроса,
+что могло приводить к обходу ограничения client_max_body_size
+или к вставке данных в проксируемый запрос
+(CVE-2026-95101).<br/>
+Спасибо Hansol Lee из GOTROOT.
+</para>
+<para lang="en">
+when using HTTP/3 a part of an unknown frame
+might be treated as the request body,
+which might result in bypassing the "client_max_body_size" limit
+or injecting data in the proxied request
+(CVE-2026-95101).<br/>
+Thanks to Hansol Lee of GOTROOT.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании ротации ключей TLS session tickets
+один из ключей оставался неинициализированным,
+что могло позволить подделать сессию
+(CVE-2026-97629).<br/>
+Спасибо PhiNode Labs.
+</para>
+<para lang="en">
+when using TLS session ticket key rotation,
+one of the keys was left uninitialized,
+which might allow to forge a session
+(CVE-2026-97629).<br/>
+Thanks to PhiNode Labs.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании асинхронного файлового ввода-вывода (AIO)
+в некоторых конфигурациях
+могло произойти обращение к ранее освобождённой памяти,
+если на SSI-странице использовались команды "include virtual"
+(CVE-2026-97205).<br/>
+Спасибо cyberlancer.
+</para>
+<para lang="en">
+when using asynchronous file I/O (AIO),
+use-after-free might occur in certain configurations
+if the SSI page has "include virtual" commands
+(CVE-2026-97205).<br/>
+Thanks to cyberlancer.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+модули ngx_http_geoip_module и ngx_stream_geoip_module
+теперь поддерживают базы в формате MaxMind DB (MMDB).
+</para>
+<para lang="en">
+the ngx_http_geoip_module and ngx_stream_geoip_module
+now support databases in the MaxMind DB (MMDB) format.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+теперь SSL-сертификаты бэкендов
+можно проверять по IP-адресу.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+now backend SSL certificates
+can be verified by IP address.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+теперь QUIC поддерживает переконфигурацию
+и обновление исполняемого файла
+при использовании директивы quic_bpf.
+</para>
+<para lang="en">
+now QUIC supports reconfiguration and binary upgrade
+when using the "quic_bpf" directive.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+в модуле ngx_http_v2_module
+теперь используется схема приоритетов RFC 9218,
+а сигналы приоритетов RFC 7540 игнорируются.
+</para>
+<para lang="en">
+the ngx_http_v2_module now uses
+the RFC 9218 prioritization scheme,
+and RFC 7540 priority signals are ignored.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в рабочем процессе мог произойти segmentation fault
+или могли появляться сообщения "request count is zero",
+если заголовок "X-Accel-Redirect" попадал в кэш
+и закэшированный ответ затем отдавался клиенту.<br/>
+Спасибо Jiří Setnička и Максиму Дунину.
+</para>
+<para lang="en">
+a segmentation fault might occur in a worker process
+or "request count is zero" alerts might appear in logs
+if the "X-Accel-Redirect" header line was cached
+and the cached response was then served to a client.<br/>
+Thanks to Jiří Setnička and Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в рабочем процессе мог произойти segmentation fault,
+если модуль ngx_http_dav_module использовался
+для обработки методов COPY и MOVE
+в location с директивой alias.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+a segmentation fault might occur in a worker process
+if the ngx_http_dav_module was used
+to handle COPY and MOVE methods
+in a location with the "alias" directive.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+QUIC-соединения могли закрываться
+с сообщением "quic flood detected" в логах,
+если в директиве http3_stream_buffer_size
+было указано небольшое значение;
+ошибка появилась в 1.27.5.
+</para>
+<para lang="en">
+QUIC connections might be closed
+with the "quic flood detected" message in logs
+if the "http3_stream_buffer_size" directive
+was set to a small value;
+the bug had appeared in 1.27.5.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+закрытие SSL-соединения без close_notify
+считалось корректным завершением работы,
+в том числе при сбросе соединения;
+теперь в этом случае в логах появляются сообщения "SSL_read() failed".<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+closing an SSL connection without close_notify
+was treated as a clean shutdown,
+including the case when the connection was reset;
+now "SSL_read() failed" errors appear in logs in this case.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в логах могли появляться сообщения "[crit] SSL_write() failed",
+если при чтении из SSL-соединения произошла ошибка.
+</para>
+<para lang="en">
+"[crit] SSL_write() failed" messages might appear in logs
+when an error occurred while reading from an SSL connection.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.6" date="2026-09-15">
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/3 с OpenSSL 3.5.0 и более ранними версиями
+в определённых конфигурациях
+могло произойти переполнение буфера в рабочем процессе (CVE-2026-90439).<br/>
+Спасибо Banny Liao.
+</para>
+<para lang="en">
+a heap memory buffer overflow might occur in a worker process
+under certain configurations
+when using HTTP/3 with OpenSSL 3.5.0 and earlier (CVE-2026-90439).<br/>
+Thanks to Banny Liao.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь расширение QUIC transport parameters, полученное в SSL-соединении,
+всегда игнорируется.
+</para>
+<para lang="en">
+now the QUIC transport parameters extension received in an SSL connection
+is always ignored.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+процедура обновления исполняемого файла не работала,
+если был указан сокет control API
+и новый исполняемый файл nginx был собран с модулем ngx_http_perl_module.
+</para>
+<para lang="en">
+binary upgrade refused to work
+if the control API socket was specified
+and the new nginx executable was built with the ngx_http_perl_module.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+ошибка при вычислении предиката в предикатном location'е игнорировалась,
+и такой предикат считался ложным.
+</para>
+<para lang="en">
+an error while evaluating a predicate in a predicate location was ignored
+and the predicate was treated as false.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+ошибка при поиске вложенного location'а могла игнорироваться,
+если на текущем уровне были настроены location'ы,
+заданные регулярными выражениями или предикатами.
+</para>
+<para lang="en">
+an error during a nested location lookup might be ignored
+if locations given by regular expressions or predicates
+were configured at the current level.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при чтении конфигурации мог произойти segmentation fault,
+если использовалась директива geo с параметром ranges
+и соответствующий файл бинарной базы был повреждён.
+</para>
+<para lang="en">
+a segmentation fault might occur while reading configuration
+if the "geo" directive with the "ranges" parameter was used
+and the corresponding binary base file was corrupted.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.5" date="2026-09-02">
+
+<change type="feature">
+<para lang="ru">
+control API.
+</para>
+<para lang="en">
+control API.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+предикатные location'ы.
+</para>
+<para lang="en">
+predicate locations.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+модуль ngx_http_json_module.
+</para>
+<para lang="en">
+the ngx_http_json_module.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+директива client_body_early_read.
+</para>
+<para lang="en">
+the "client_body_early_read" directive.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в рабочем процессе могло произойти обращение к ранее освобождённой
+памяти, если использовалось проксирование с буферизацией
+и при отправке ответа HTTP/2-клиенту произошла ошибка.
+</para>
+<para lang="en">
+use-after-free might occur in a worker process if
+proxying with buffering was used and an error occurred
+while sending the response to an HTTP/2 client.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+рабочий процесс мог не завершиться или в логах могли появляться
+сообщения "accept4() failed (9: Bad file descriptor)", если у
+рабочего процесса закончились файловые дескрипторы перед его
+плавным завершением.
+</para>
+<para lang="en">
+a worker process might not exit or
+"accept4() failed (9: Bad file descriptor)" alerts might appear
+in logs if the worker process ran out of file descriptors
+before graceful shutdown.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+запросы к FastCGI- и uwsgi-бэкендам были некорректными,
+если имя параметра было слишком длинным.
+</para>
+<para lang="en">
+requests to FastCGI and uwsgi backends were malformed
+if a parameter name was too long.
+</para>
+</change>
+
+<change>
+<para lang="ru">
+Исправления в HTTP/3, ngx_http_slice_module
+и ngx_http_memcached_module.
+</para>
+<para lang="en">
+Bugfixes in HTTP/3, ngx_http_slice_module,
+and ngx_http_memcached_module.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.4" date="2026-08-19">
+
+<change type="feature">
+<para lang="ru">
+директива proxy_protocol в модулях stream и mail
+теперь поддерживает протокол PROXY версии 2.
+</para>
+<para lang="en">
+the "proxy_protocol" directive in the stream and mail modules
+now supports the PROXY protocol version 2.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь запросы к HTTP/2 и gRPC-бэкендам всегда отправляются
+с псевдо-заголовком ":authority",
+а запросы к HTTP/1.1-бэкендам - с заголовком "Host".
+</para>
+<para lang="en">
+now HTTP/2 and gRPC requests to backends are always sent
+with the ":authority" pseudo-header,
+and HTTP/1.1 requests - with the "Host" header.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в рабочем процессе мог произойти segmentation fault,
+если использовался метод select.
+</para>
+<para lang="en">
+a segmentation fault might occur in a worker process
+if the "select" method was used.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+неполные gRPC-ответы с ненулевым заголовком "Content-Length"
+теперь считаются некорректными.
+</para>
+<para lang="en">
+incomplete gRPC responses with a non-zero "Content-Length" header line
+are now treated as malformed.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в бинарной совместимости со сторонними модулями, использующими script codes;
+ошибка появилась в 1.31.3.
+</para>
+<para lang="en">
+in binary compatibility with third-party modules using script codes;
+the bug had appeared in 1.31.3.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в модуле ngx_http_perl_module.<br/>
+Спасибо David Carlier.
+</para>
+<para lang="en">
+in the ngx_http_perl_module.<br/>
+Thanks to David Carlier.
+</para>
+</change>
+
+<change>
+<para lang="ru">
+Исправления в HTTP/2, HTTP/3, ngx_http_image_filter_module
+и ngx_http_grpc_module.
+</para>
+<para lang="en">
+Bugfixes in HTTP/2, HTTP/3, ngx_http_image_filter_module,
+and ngx_http_grpc_module.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.3" date="2026-07-15">
+
+<change type="security">
+<para lang="ru">
+при использовании директивы map c регулярными выражениями
+могло произойти переполнение буфера в рабочем процессе, если
+map-переменная была указана в строковом выражении после выделения,
+модифицируемого этим блоком map; похожая проблема могла произойти
+при использовании некешируемой переменной в строковом выражении
+(CVE-2026-42533).<br/>
+Спасибо Mufeed VH из Winfunc Research и Максиму Дунину.
+</para>
+<para lang="en">
+heap buffer overflow might occur in a worker process when using the
+map directive with regex matching if the map variable was included
+in a string expression after a capture affected by this map;
+a similar issue might happen when using a non-cacheable variable in
+a string expression (CVE-2026-42533).<br/>
+Thanks to Mufeed VH of Winfunc Research and Maxim Dounin.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании неименованных выделений с директивой slice или
+фоновым обновлением кэша мог произойти доступ к неинициализированной
+памяти, что могло привести к отправке клиенту содержимого памяти
+рабочего процесса или вызвать segmentation fault в рабочем процессе
+(CVE-2026-60005).
+</para>
+<para lang="en">
+uninitialized memory access might occur when using unnamed regex
+captures with the "slice" directive or background cache update, which
+could result in worker process memory disclosure or worker process
+termination (CVE-2026-60005).
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании ngx_http_ssi_filter_module специально созданный
+ответ от проксируемого бэкенда мог привести к обращению к ранее
+освобождённой памяти (CVE-2026-56434).<br/>
+Спасибо P4P3R-HAK.
+</para>
+<para lang="en">
+use-after-free might occur when processing a specially crafted proxied
+backend response with the ngx_http_ssi_filter_module (CVE-2026-56434).<br/>
+Thanks to P4P3R-HAK.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+размер заголовков и трейлеров HTTP/2-ответа
+в модуле ngx_http_proxy_v2_module и ngx_http_grpc_module
+теперь ограничены директивой proxy_buffer_size и grpc_buffer_size.
+</para>
+<para lang="en">
+the size of headers and trailers in HTTP/2 responses
+in the ngx_http_proxy_v2_module and ngx_http_grpc_module
+is now limited with "proxy_buffer_size" and "grpc_buffer_size" directives.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+загрузка внешних сущностей теперь отключена
+в модуле ngx_http_xslt_filter_module.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+loading of external entities is now disabled
+in the ngx_http_xslt_filter_module.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+директива xml_external_entities
+в модуле ngx_http_xslt_filter_module.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+the "xml_external_entities" directive
+in the ngx_http_xslt_filter_module.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+директивы proxy_socket_sndbuf, proxy_socket_rcvbuf,
+fastcgi_socket_sndbuf, fastcgi_socket_rcvbuf,
+grpc_socket_sndbuf, grpc_socket_rcvbuf,
+scgi_socket_sndbuf, scgi_socket_rcvbuf,
+uwsgi_socket_sndbuf, uwsgi_socket_rcvbuf,
+tunnel_socket_sndbuf и tunnel_socket_rcvbuf.
+</para>
+<para lang="en">
+the "proxy_socket_sndbuf", "proxy_socket_rcvbuf",
+"fastcgi_socket_sndbuf", "fastcgi_socket_rcvbuf",
+"grpc_socket_sndbuf", "grpc_socket_rcvbuf",
+"scgi_socket_sndbuf", "scgi_socket_rcvbuf",
+"uwsgi_socket_sndbuf", "uwsgi_socket_rcvbuf",
+"tunnel_socket_sndbuf", and "tunnel_socket_rcvbuf"
+directives.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+определение размера строки кэша процессора для loongarch64.<br/>
+Спасибо Miao Wang.
+</para>
+<para lang="en">
+cache line size detection for loongarch64.<br/>
+Thanks to Miao Wang.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+теперь nginx возвращает ошибку, если в запросе по протоколу
+HTTP/2 псевдо-заголовки следуют за обычными заголовками.
+</para>
+<para lang="en">
+now nginx rejects HTTP/2 requests with out-of-order pseudo-headers.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в управлении потоком в модуле ngx_http_v2_module.
+</para>
+<para lang="en">
+in flow control in the ngx_http_v2_module.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+при отправке закэшированного ответа HTTP/2
+в модуле ngx_http_proxy_v2_module
+в логах могли появляться сообщения
+"[error] upstream sent frame for unknown stream"
+и
+"[crit] cache file ... contains invalid header",
+если использовалась директива proxy_cache_revalidate.
+</para>
+<para lang="en">
+"[error] upstream sent frame for unknown stream"
+and
+"[crit] cache file ... contains invalid header"
+messages might appear in logs
+when sending a cached HTTP/2 response
+in the ngx_http_proxy_v2_module
+if the "proxy_cache_revalidate" directive was used.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+nginx мог передавать заголовок "Upgrade" клиенту в ответе HTTP/2 или HTTP/3.
+</para>
+<para lang="en">
+nginx might send the "Upgrade" header line in HTTP/2 and HTTP/3 responses.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в модуле ngx_http_perl_module.<br/>
+Спасибо Максиму Дунину.
+</para>
+<para lang="en">
+in the ngx_http_perl_module.<br/>
+Thanks to Maxim Dounin.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+запрет фрагментации IPv6 мог не работать
+при использовании QUIC на некоторых системах.
+</para>
+<para lang="en">
+IPv6 fragmentation might not be disabled
+when using QUIC on some operating systems.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+в модуле ngx_http_auth_basic_module на Solaris.
+</para>
+<para lang="en">
+in the ngx_http_auth_basic_module on Solaris.
+</para>
+</change>
+
+<change>
+<para lang="ru">
+Исправления и улучшения в модуле ngx_http_tunnel_module.
+</para>
+<para lang="en">
+Bugfixes and improvements in the ngx_http_tunnel_module.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.2" date="2026-06-17">
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/3 обработка специально созданной QUIC-сессии
+могла приводить к обращению к ранее освобождённой памяти,
+что позволяло атакующему повредить память рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-42530).<br/>
+Спасибо Trung Nguyen из CyStack.
+</para>
+<para lang="en">
+use-after-free might occur
+when using HTTP/3 and processing a specially crafted QUIC session,
+allowing an attacker to cause worker process memory corruption
+or segmentation fault in a worker process (CVE-2026-42530).<br/>
+Thanks to Trung Nguyen of CyStack.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при проксировании специально созданного запроса на HTTP/2 или gRPC-бэкенд
+с использованием директив "ignore_invalid_headers off;" и
+"large_client_header_buffers" с большим значением
+могло происходить переполнение буфера в рабочем процессе,
+что позволяло атакующему повредить память рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-42055).<br/>
+Спасибо Mufeed VH из Winfunc Research.
+</para>
+<para lang="en">
+a heap memory buffer overflow might occur in a worker process
+when using a configuration with "ignore_invalid_headers off;"
+and "large_client_header_buffers" with large configured values
+when proxying a specially crafted request to HTTP/2 or gRPC backend,
+allowing an attacker to cause worker process memory corruption
+or segmentation fault in a worker process (CVE-2026-42055).<br/>
+Thanks to Mufeed VH of Winfunc Research.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при обработке специально переданного ответа с декодированием из UTF-8
+через директиву charset_map могло происходить чтение данных
+за границами буфера рабочего процесса, что позволяло атакующему
+отправить клиенту ограниченное содержимое памяти рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-48142).<br/>
+Спасибо Han Yan из Xiaomi и p4p3r из CYBERONE.
+</para>
+<para lang="en">
+a heap memory buffer overread might occur in a worker process
+while handling a specially sent response with decoding from UTF-8
+via the "charset_map" directive, allowing an attacker to cause
+a limited disclosure of worker proccess memory
+or segmentation fault in a worker process (CVE-2026-48142).<br/>
+Thanks to Han Yan of Xiaomi and p4p3r of CYBERONE.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь переменная $request_id использует SipHash-2-4.
+</para>
+<para lang="en">
+now the $request_id variable uses SipHash-2-4.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+переменная $ssl_sigalgs.
+</para>
+<para lang="en">
+the $ssl_sigalgs variable.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+переменная заданная директивой split_clients могла быть пустой,
+если все проценты были заданы явно и их сумма была равна 100%.
+</para>
+<para lang="en">
+a variable defined by the "split_clients" directive might be empty
+if all percentages were specified explicitly and summed up to 100%.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+сравнение хешей secure_link за константное время.<br/>
+Спасибо kodareef5.
+</para>
+<para lang="en">
+constant time "secure_link" hash comparison.<br/>
+Thanks to kodareef5.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.1" date="2026-05-22">
+
+<change type="security">
+<para lang="ru">
+при использовании конфигурации модуля ngx_http_rewrite_module
+с перекрывающимися выделениями
+могло происходить переполнение буфера в рабочем процессе,
+что потенциально могло приводить к выполнению произвольного кода
+(CVE-2026-9256).<br/>
+Спасибо Mufeed VH из Winfunc Research.
+</para>
+<para lang="en">
+a heap memory buffer overflow might occur in a worker process
+when using a configuration with overlapping captures
+in ngx_http_rewrite_module,
+potentially resulting in arbitrary code execution
+(CVE-2026-9256).<br/>
+Thanks to Mufeed VH of Winfunc Research.
+</para>
+</change>
+
+</changes>
+
+
+<changes ver="1.31.0" date="2026-05-13">
+
+<change type="security">
+<para lang="ru">
+при использовании директивы proxy_set_body атакующий мог вставить данные
+в проксируемый запрос на HTTP/2-бэкенд (CVE-2026-42926).<br/>
+Спасибо Mufeed VH из Winfunc Research.
+</para>
+<para lang="en">
+when using the "proxy_set_body" directive, an attacker might inject data
+in the proxied request to an HTTP/2 backend (CVE-2026-42926).<br/>
+Thanks to Mufeed VH of Winfunc Research.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при обработке специально созданного запроса модулем ngx_http_rewrite_module
+могло происходить переполнение буфера в рабочем процессе,
+что потенциально могло приводить к выполнению произвольного кода
+(CVE-2026-42945).<br/>
+Спасибо Leo Lin.
+</para>
+<para lang="en">
+a heap memory buffer overflow might occur in a worker process
+while handling a specially crafted request by ngx_http_rewrite_module,
+potentially resulting in arbitrary code execution
+(CVE-2026-42945).<br/>
+Thanks to Leo Lin.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при обработке специально созданного ответа модулем ngx_http_scgi_module
+или ngx_http_uwsgi_module могло происходить чтение данных за границами
+буфера рабочего процесса, что позволяло атакующему
+отправить клиенту содержимое памяти рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-42946).<br/>
+Спасибо Leo Lin.
+</para>
+<para lang="en">
+a heap memory buffer overread might occur in a worker process
+while handling a specially crafted response by ngx_http_scgi_module
+or ngx_http_uwsgi_module, allowing an attacker to cause
+a disclosure of worker process memory
+or segmentation fault in a worker process (CVE-2026-42946).<br/>
+Thanks to Leo Lin.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при обработке специально переданного ответа с декодированием из UTF-8
+через директиву charset_map могло происходить чтение данных
+за границами буфера рабочего процесса, что позволяло атакующему
+отправить клиенту ограниченное содержимое памяти рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-42934).<br/>
+Спасибо David Carlier.
+</para>
+<para lang="en">
+a heap memory buffer overread might occur in a worker process
+while handling a specially sent response with decoding from UTF-8
+via the "charset_map" directive, allowing an attacker to cause
+a limited disclosure of worker proccess memory
+or segmentation fault in a worker process (CVE-2026-42934).<br/>
+Thanks to David Carlier.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании HTTP/3 обработка миграции соединения могла приводить
+к созданию QUIC-стримов с новым адресом клиента до завершения валидации,
+что позволяло атакующему выполнить подмену адреса (CVE-2026-40460).<br/>
+Спасибо Rodrigo Laneth.
+</para>
+<para lang="en">
+when using HTTP/3, processing of connection migration might cause
+new QUIC streams to receive a new client address before validation,
+allowing an attacker to cause address spoofing (CVE-2026-40460).<br/>
+Thanks to Rodrigo Laneth.
+</para>
+</change>
+
+<change type="security">
+<para lang="ru">
+при использовании директивы ssl_ocsp
+во время обработки ответов DNS-сервера
+могло произойти обращение к ранее освобождённой памяти,
+что позволяло атакующему повредить память рабочего процесса
+или вызвать segmentation fault в рабочем процессе (CVE-2026-40701).<br/>
+Спасибо Leo Lin.
+</para>
+<para lang="en">
+use-after-free might occur
+during DNS server response processing
+if the "ssl_ocsp" directive was used,
+allowing an attacker to cause worker process memory corruption
+or segmentation fault in a worker process (CVE-2026-40701).<br/>
+Thanks to Leo Lin.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь nginx возвращает ошибку, если в запросе по протоколу
+HTTP/2 или HTTP/3 присутствуют строки заголовка "Connection",
+"Proxy-Connection", "Keep-Alive", "Transfer-Encoding", "Upgrade",
+а также "TE" со значением, отличным от "trailers".
+</para>
+<para lang="en">
+now nginx rejects HTTP/2 and HTTP/3 requests with the "Connection",
+"Proxy-Connection", "Keep-Alive", "Transfer-Encoding", "Upgrade"
+header lines, and "TE" with any value other than "trailers".
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+модуль ngx_http_dav_module теперь возвращает ошибку,
+если при обработке COPY- или MOVE-запроса
+исходные и целевые ресурсы совпадают
+или одна коллекция включает в себя другую.
+</para>
+<para lang="en">
+the ngx_http_dav_module now rejects a COPY or MOVE requests
+when the source and destination resources are the same
+or have a parent-child collection relationship.
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+уровень логгирования ошибок SSL
+"invalid alert", "record layer failure",
+а также ошибок "SSL alert number N" для любых значений N
+понижен с уровня crit до info.
+</para>
+<para lang="en">
+the logging level of the
+"invalid alert" and "record layer failure" SSL errors,
+and of the "SSL alert number N" for any alert numbers
+has been lowered from "crit" to "info".
+</para>
+</change>
+
+<change type="change">
+<para lang="ru">
+теперь сборка модуля sticky может быть выключена
+с помощью параметра configure --without-http_upstream_sticky_module;
+параметр configure --without-http_upstream_sticky объявлен устаревшим.
+</para>
+<para lang="en">
+now the "sticky" module can be disabled with the
+--without-http_upstream_sticky_module configure option;
+the --without-http_upstream_sticky configure option is deprecated.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+модуль ngx_http_tunnel_module;
+поддержка аутентификации через прокси-серверы
+в директивах auth_basic, satisfy и auth_delay.
+</para>
+<para lang="en">
+the ngx_http_tunnel_module;
+support for authenticating to proxies
+in the "auth_basic", "satisfy", and "auth_delay" directives.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+директива least_time в блоке upstream.
+</para>
+<para lang="en">
+the "least_time" directive inside the "upstream" block.
+</para>
+</change>
+
+<change type="feature">
+<para lang="ru">
+директива proxy_ssl_alpn в модуле stream.
+</para>
+<para lang="en">
+the "proxy_ssl_alpn" directive in the stream module.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+соединения к HTTP/2-бэкендам могли не кэшироваться
+при использовании директив proxy_set_body или proxy_pass_request_body.
+</para>
+<para lang="en">
+connections with HTTP/2 backends might not be cached
+when using the "proxy_set_body" or "proxy_pass_request_body" directives.
+</para>
+</change>
+
+<change type="bugfix">
+<para lang="ru">
+проксированные ответы HTTP/0.9, SCGI или uWSGI
+могли передаваться неверно,
+если первая строка была прочитана не целиком.
+</para>
+<para lang="en">
+proxied HTTP/0.9, SCGI, or uWSGI responses
+might be transferred incorrectly
+if the first line was not fully read.
+</para>
+</change>
+
+</changes>
+
+
 <changes ver="1.29.8" date="2026-04-07">
 
 <change type="feature">

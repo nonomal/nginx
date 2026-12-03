@@ -88,21 +88,28 @@ ngx_quic_cbs_send(ngx_ssl_conn_t *ssl_conn,
     SSL_get0_alpn_selected(ssl_conn, &alpn_data, &alpn_len);
 
     if (alpn_len == 0) {
-        qc->error = NGX_QUIC_ERR_CRYPTO(SSL_AD_NO_APPLICATION_PROTOCOL);
-        qc->error_reason = "missing ALPN extension";
+        if (qc->error == 0) {
+            qc->error = NGX_QUIC_ERR_CRYPTO(SSL_AD_NO_APPLICATION_PROTOCOL);
+            qc->error_reason = "missing ALPN extension";
 
-        ngx_log_error(NGX_LOG_INFO, c->log, 0,
-                      "quic missing ALPN extension");
+            ngx_log_error(NGX_LOG_INFO, c->log, 0,
+                          "quic missing ALPN extension");
+        }
+
         return 1;
     }
 
     if (!qc->client_tp_done) {
         /* RFC 9001, 8.2.  QUIC Transport Parameters Extension */
-        qc->error = NGX_QUIC_ERR_CRYPTO(SSL_AD_MISSING_EXTENSION);
-        qc->error_reason = "missing transport parameters";
 
-        ngx_log_error(NGX_LOG_INFO, c->log, 0,
-                      "missing transport parameters");
+        if (qc->error == 0) {
+            qc->error = NGX_QUIC_ERR_CRYPTO(SSL_AD_MISSING_EXTENSION);
+            qc->error_reason = "missing transport parameters";
+
+            ngx_log_error(NGX_LOG_INFO, c->log, 0,
+                          "missing transport parameters");
+        }
+
         return 1;
     }
 
@@ -636,6 +643,15 @@ ngx_quic_handle_crypto_frame(ngx_connection_t *c, ngx_quic_header_t *pkt,
 
     if (!ngx_quic_keys_available(qc->keys, pkt->level, 0)) {
         return NGX_OK;
+    }
+
+    if (c->ssl->handshaked) {
+        /* QUIC doesn't define post-handshake messages for a client */
+
+        qc->error = NGX_QUIC_ERR_CRYPTO(SSL_AD_UNEXPECTED_MESSAGE);
+        qc->error_reason = "unexpected CRYPTO frame";
+
+        return NGX_ERROR;
     }
 
     ctx = ngx_quic_get_send_ctx(qc, pkt->level);
